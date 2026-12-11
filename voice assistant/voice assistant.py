@@ -1,20 +1,9 @@
-"""
-Frobot - Voice-Controlled Assistant (AI-4)
-
-    python voice_assistant.py                 # always listening for commands
-    python voice_assistant.py --wake          # only act on sentences containing "Frobot"/"robot"
-    python voice_assistant.py                  # English
-    python voice_assistant.py --confirm-demo  # try the "Are you okay?" check used by fall detection
-    python voice_assistant.py --list-devices  # find your microphone number, then use --device N
-
-Commands: forward, backward, left, right, stop, help
-(English commands only). Ctrl+C to quit.
-"""
+# Frobot - Voice Assistant (AI-4)
+# English voice commands: forward, backward, left, right, stop, help
 
 import argparse
 import csv
 import os
-import time
 from datetime import datetime
 
 import voice_io
@@ -25,13 +14,22 @@ WAKE_ALIASES = ["frobot", "fro bot", "robot", "hey robot", "frowbot", "rowbot", 
 LOG_FILE = "voice_log.csv"
 
 
+# Save recognized commands and transcription time for evaluation
 def log_row(heard, intent, seconds):
     new_file = not os.path.exists(LOG_FILE)
+
     with open(LOG_FILE, "a", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
+
         if new_file:
             w.writerow(["timestamp", "heard", "intent", "transcribe_sec"])
-        w.writerow([datetime.now().isoformat(timespec="seconds"), heard, intent or "", f"{seconds:.2f}"])
+
+        w.writerow([
+            datetime.now().isoformat(timespec="seconds"),
+            heard,
+            intent or "",
+            f"{seconds:.2f}"
+        ])
 
 
 def has_wake_word(text):
@@ -41,11 +39,11 @@ def has_wake_word(text):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--model", default="base", help="tiny | base | small (bigger = more accurate, slower)")
+    ap.add_argument("--model", default="base", help="tiny | base | small")
     ap.add_argument("--device", type=int, default=None, help="microphone device number")
-    ap.add_argument("--wake", action="store_true", help="require the wake word before acting")
-    ap.add_argument("--no-tts", action="store_true", help="print replies instead of speaking")
-    ap.add_argument("--confirm-demo", action="store_true", help="run the 'Are you okay?' check once")
+    ap.add_argument("--wake", action="store_true", help="require wake word")
+    ap.add_argument("--no-tts", action="store_true", help="disable speech output")
+    ap.add_argument("--confirm-demo", action="store_true", help="test emergency confirmation")
     ap.add_argument("--list-devices", action="store_true")
     args = ap.parse_args()
 
@@ -58,8 +56,10 @@ def main():
     listener = voice_io.Listener(args.model, args.device)
     listener.calibrate()
 
+    # Emergency confirmation for fall detection
     if args.confirm_demo:
         from confirm import confirm_ok
+
         answer, heard = confirm_ok(listener)
         print(f"\nResult: {answer}   (heard: {heard!r})")
         print("-> 'no' and 'no_response' should trigger the alarm; only 'yes' cancels it.")
@@ -72,8 +72,10 @@ def main():
     try:
         while True:
             text = listener.listen()
+
             if not text:
                 continue
+
             print(f"Heard: {text!r}  ({listener.last_transcribe_sec:.1f}s)")
 
             if args.wake and not has_wake_word(text):
@@ -82,11 +84,13 @@ def main():
 
             intent = parse_command(text)
             log_row(text, intent, listener.last_transcribe_sec)
+
             if intent:
                 print(f"Intent: {intent}")
                 voice_io.speak(robot.execute(intent))
             else:
                 voice_io.speak("Sorry, I didn't catch a command.")
+
     except KeyboardInterrupt:
         print("\nGoodbye.")
 
