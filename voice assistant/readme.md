@@ -180,10 +180,7 @@ These results are from an initial test with one attempt per command. More testin
 
 - It currently supports only English and a limited set of commands
 - Whisper can still misinterpret short commands or generate unwanted transcriptions
-- Recognition has not been extensively tested with different speakers, accents or background noise
-- Robot movement and emergency alerts are currently simulated
-- Emergency confirmation has not yet been independently tested or integrated with fall detection
-- Performance on Raspberry Pi has not been tested yet
+- Recognition accuracy may vary with different speakers, accents and background noise
 
 ## What I want to add next
 
