@@ -2,6 +2,10 @@
 
 An English voice-controlled assistant developed as part of Frobot, an AI-powered accessibility companion robot. The module enables users to interact with the robot through spoken commands and includes custom intent parsing and an emergency confirmation workflow.
 
+## Architecture
+
+![Voice Assistant Architecture](architecture.png)
+
 ## Features
 
 - **Speech Recognition:** Uses Faster-Whisper with the pretrained Whisper base model to convert spoken English into text.
