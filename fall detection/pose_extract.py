@@ -1,8 +1,6 @@
 """
-Pose extraction (MediaPipe + OpenCV).
-
-frame_features(): one frame's landmarks -> feature vector (see features.FRAME_COLS)
-process_video(): a whole video file -> (timestamps, per-frame features), cached to disk
+Frobot - Pose extraction using MediaPipe and OpenCV.
+Extracts and caches pose features for fall detection.
 """
 
 import math
