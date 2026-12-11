@@ -4,7 +4,7 @@ An English voice-controlled assistant developed as part of Frobot, an AI-powered
 
 ## Architecture
 
-![Voice Assistant Architecture](architecture.png)
+![Voice Assistant Architecture](voice architecture.png)
 
 ## Features
 
