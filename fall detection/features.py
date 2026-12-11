@@ -1,10 +1,8 @@
-"""
-Shared feature code (numpy only, no OpenCV/MediaPipe needed).
 
-Per-frame pose features -> resampled to a fixed rate -> sliding windows -> window features.
-Used identically by training/evaluation (train_eval.py) and by the live detector (detectors.py).
 """
-
+Frobot - Pose feature extraction for fall detection.
+Shared by the training pipeline and live detector.
+"""
 import numpy as np
 
 # ---------------- Windowing parameters ----------------
