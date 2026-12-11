@@ -1,12 +1,8 @@
-
 """
-Frobot - Fall Detection System (AI-3)
+Frobot - Fall Detection (AI-3)
 
-Real-time fall detection using MediaPipe pose estimation.
-
-Supports rule-based detection and an optional trained Random Forest model.
-Includes audible alerts, movement monitoring, recovery detection,
-CSV logging and optional Telegram notifications.
+Real-time fall detection using MediaPipe, with rule-based
+and Random Forest modes, recovery monitoring and emergency alerts.
 """
 
 import argparse
