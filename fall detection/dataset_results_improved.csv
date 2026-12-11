@@ -1,0 +1,11 @@
+sequence,expected,predicted,frames,valid_pose_frames,first_alert_sec,error
+fall-01-cam0-rgb.zip,1,0,160,141,,
+fall-02-cam0-rgb.zip,1,1,110,110,2.469,
+fall-03-cam0-rgb.zip,1,1,215,215,6.561,
+fall-04-cam0-rgb.zip,1,1,96,93,1.334,
+fall-05-cam0-rgb.zip,1,1,151,141,4.215,
+adl-01-cam0-rgb.zip,0,0,150,135,,
+adl-02-cam0-rgb.zip,0,0,180,140,,
+adl-03-cam0-rgb.zip,0,0,180,179,,
+adl-04-cam0-rgb.zip,0,0,150,150,,
+adl-05-cam0-rgb.zip,0,0,180,176,,
