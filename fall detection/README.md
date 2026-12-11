@@ -29,7 +29,7 @@ I also wanted to explore whether a machine learning model could improve fall det
 
 ## How the program runs
 
-![Fall Detection Architecture](fall%20detection%20architecture.png)
+![Fall Detection Architecture](./fall%20detection%20architecture%281%29.webp) 
 
 The camera captures frames, which are processed using MediaPipe to extract body landmarks. These landmarks are converted into numerical features representing body posture and movement.
 
