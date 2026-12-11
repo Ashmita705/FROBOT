@@ -1,4 +1,0 @@
-Development CV RF: {'precision': 1.0, 'recall': 0.9, 'f1': 0.9473684210526315, 'accuracy': 0.95, 'tp': 9, 'fp': 0, 'fn': 1, 'tn': 10}
-Held-out rule: {'precision': 0.6, 'recall': 0.6, 'f1': 0.6, 'accuracy': 0.6, 'tp': 3, 'fp': 2, 'fn': 2, 'tn': 3}
-Held-out RF: {'precision': 1.0, 'recall': 0.4, 'f1': 0.5714285714285714, 'accuracy': 0.7, 'tp': 2, 'fp': 0, 'fn': 3, 'tn': 5}
-Training: 20 sequences; testing: 10 sequences. Weak fall-time labels; participant overlap unknown.
