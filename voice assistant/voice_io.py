@@ -1,25 +1,9 @@
-
-"""
-Frobot - English Voice Input/Output (AI-4)
-
-Segmenter : Energy-based speech detector
-Listener  : Microphone -> Segmenter -> faster-whisper -> English text
-speak()   : Offline text-to-speech (pyttsx3)
-
-Features:
-- Offline English speech recognition
-- Background noise calibration
-- Pre-roll and hysteresis speech segmentation
-- Whisper hallucination filtering
-- Command echo filtering
-- Offline text-to-speech
-"""
+# Frobot - Voice Input/Output (AI-4)
+# Offline English speech recognition and text-to-speech
 
 import time
 from collections import deque
-
 import numpy as np
-
 from intents import command_hits
 
 SAMPLE_RATE = 16000
@@ -28,7 +12,7 @@ FRAME_LEN = SAMPLE_RATE * FRAME_MS // 1000
 
 TTS_ENABLED = True
 
-# Common Whisper hallucinations on silence
+# Common Whisper outputs during silence
 HALLUCINATIONS = {
     "",
     "you",
@@ -38,7 +22,6 @@ HALLUCINATIONS = {
     ".",
 }
 
-# English-only recognition prompt
 ENGLISH_PROMPT = (
     "A voice-controlled robot assistant. "
     "Commands include: go forward, go backward, turn left, "
@@ -48,12 +31,11 @@ ENGLISH_PROMPT = (
 
 
 def rms(x):
-    """Calculate root mean square audio energy."""
     return float(np.sqrt(np.mean(np.square(x)))) if len(x) else 0.0
 
 
+# Detect speech using audio energy
 class Segmenter:
-    """Cuts audio frames into utterances using loudness."""
 
     def __init__(
         self,
@@ -73,10 +55,7 @@ class Segmenter:
         self.max_seconds = max_seconds
         self.min_speech = min_speech
 
-        self.pre = deque(
-            maxlen=max(1, int(pre_roll / self.frame_sec))
-        )
-
+        self.pre = deque(maxlen=max(1, int(pre_roll / self.frame_sec)))
         self.reset()
 
     def reset(self):
@@ -87,19 +66,9 @@ class Segmenter:
         self.speech_frames = 0
 
     def calibrate(self, noise_rms):
-        """Set speech threshold based on background noise."""
-        self.threshold = max(
-            self.min_threshold,
-            noise_rms * self.start_factor
-        )
+        self.threshold = max(self.min_threshold, noise_rms * self.start_factor)
 
     def feed(self, frame):
-        """
-        Feed one audio frame.
-
-        Returns:
-            Completed utterance as numpy array, or None.
-        """
         level = rms(frame)
 
         if not self.speaking:
@@ -115,7 +84,7 @@ class Segmenter:
 
         self.frames.append(frame)
 
-        # Hysteresis: lower threshold while speech is active
+        # Lower threshold during speech to avoid cutting off words
         if level >= self.threshold * 0.6:
             self.silence_run = 0
             self.speech_frames += 1
@@ -129,20 +98,15 @@ class Segmenter:
             or duration >= self.max_seconds
         ):
             audio = np.concatenate(self.frames)
-
-            long_enough = (
-                self.speech_frames * self.frame_sec >= self.min_speech
-            )
+            long_enough = self.speech_frames * self.frame_sec >= self.min_speech
 
             self.reset()
-
             return audio if long_enough else None
 
         return None
 
 
 class Listener:
-    """Microphone listener using faster-whisper English transcription."""
 
     def __init__(self, model_size="base", device=None):
         import sounddevice as sd
@@ -161,17 +125,14 @@ class Listener:
             compute_type="int8"
         )
 
-        # English-only recognition
         self.language = "en"
-
         self.device = device
         self.seg = Segmenter()
         self.last_transcribe_sec = 0.0
-
         self.use_prompt = True
 
+    # Adjust speech threshold according to background noise
     def calibrate(self, seconds=1.5):
-        """Measure background noise before listening."""
         print("Calibrating background noise - please stay quiet...")
 
         audio = self.sd.rec(
@@ -193,9 +154,7 @@ class Listener:
         )
 
     def transcribe(self, audio):
-        """Convert audio into English text using Whisper."""
         t0 = time.monotonic()
-
         prompt = ENGLISH_PROMPT if self.use_prompt else None
 
         segments, _ = self.model.transcribe(
@@ -207,25 +166,12 @@ class Listener:
             initial_prompt=prompt,
         )
 
-        text = " ".join(
-            segment.text.strip() for segment in segments
-        ).strip()
-
+        text = " ".join(segment.text.strip() for segment in segments).strip()
         self.last_transcribe_sec = time.monotonic() - t0
 
         return text
 
     def listen(self, timeout=None):
-        """
-        Wait for one spoken utterance.
-
-        Timeout only limits how long we wait for speech to START.
-        Once speech starts, the complete utterance is captured,
-        up to Segmenter.max_seconds.
-
-        Returns:
-            Recognized text, or None.
-        """
         self.seg.reset()
         start = time.monotonic()
 
@@ -238,7 +184,7 @@ class Listener:
         ) as stream:
 
             while True:
-
+                # Timeout applies only before speech starts
                 if (
                     timeout is not None
                     and not self.seg.speaking
@@ -255,25 +201,20 @@ class Listener:
 
                 if audio is not None:
                     text = self.transcribe(audio)
-
                     normalized = text.lower().strip(" .!?")
 
                     if normalized in HALLUCINATIONS:
                         return None
 
-                    # Reject likely Whisper prompt echo
+                    # Ignore likely Whisper prompt echoes
                     if len(command_hits(text)) >= 3:
                         return None
 
                     return text
 
 
+# Offline speech output
 def speak(text):
-    """
-    Speak using offline pyttsx3 TTS.
-
-    Falls back to printing if TTS is unavailable.
-    """
     print(f"Frobot: {text}")
 
     if not TTS_ENABLED:
@@ -284,7 +225,6 @@ def speak(text):
 
         engine = pyttsx3.init()
         engine.setProperty("rate", 170)
-
         engine.say(text)
         engine.runAndWait()
         engine.stop()
