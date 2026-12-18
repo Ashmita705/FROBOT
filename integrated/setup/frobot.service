@@ -1,0 +1,17 @@
+[Unit]
+Description=Frobot Integrated AI System
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/frobot
+EnvironmentFile=/home/pi/.frobot.env
+ExecStart=/home/pi/frobot/venv/bin/python -u /home/pi/frobot/main.py
+Restart=no
+KillMode=mixed
+TimeoutStopSec=40
+
+[Install]
+WantedBy=multi-user.target

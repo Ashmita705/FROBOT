@@ -7,3 +7,39 @@ __pycache__/
 *.mp4
 .env
 .vscode/
+
+# Credentials and local configuration
+.env.*
+!.env.example
+.frobot.env
+*.pem
+*.key
+
+# Python environments and caches
+.venv/
+*.pyo
+.pytest_cache/
+
+# AI model weights
+*.onnx
+*.ncnn.bin
+*.ncnn.param
+*.tflite
+*.h5
+*.keras
+*.joblib
+*.pkl
+*.safetensors
+yolov8n_ncnn_model/
+
+# Runtime logs and private recordings
+*.log
+voice_log.csv
+recordings/
+snapshots/
+__pycache__/
+
+# Local backups
+*.bak
+*.backup
+backups/

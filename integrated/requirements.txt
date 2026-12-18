@@ -1,0 +1,34 @@
+# Frobot - Integrated Raspberry Pi Software
+# Development environment: Python 3.12.16
+# Raspberry Pi 4, 64-bit Raspberry Pi OS
+
+# Computer vision and numerical processing
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+ultralytics==8.4.115
+mediapipe==0.10.15
+deepface==0.0.100
+tensorflow==2.19.0
+tf-keras==2.19.0
+
+# Speech recognition and synthesis
+faster-whisper==1.2.1
+av==16.0.1
+piper-tts==1.9.1
+sounddevice==0.5.6
+webrtcvad-wheels==2.0.14.post1
+
+# Conversational AI
+groq==1.7.0
+
+# Hardware communication
+pyserial==3.5
+
+# Utilities and emergency notifications
+requests==2.34.2
+joblib==1.6.0
+
+# Raspberry Pi inference dependencies
+ncnn==1.0.20261020
+ctranslate2==4.9.3
+protobuf==4.25.9

@@ -1,0 +1,28 @@
+Object Detection:
+YOLOv8n exported to NCNN
+Input image size: 320
+Directory: yolov8n_ncnn_model/
+Files:
+  metadata.yaml
+  model.ncnn.bin
+  model.ncnn.param
+  model_ncnn.py
+
+Speech Recognition:
+Faster-Whisper tiny.en
+CPU inference with INT8 computation
+
+Speech Synthesis:
+Piper en_US-lessac-medium
+Directory: voices/
+Files:
+  en_US-lessac-medium.onnx
+  en_US-lessac-medium.onnx.json
+
+Emotion Detection:
+DeepFace
+
+Pose Estimation:
+MediaPipe
+
+Model weights are not included in this repository.
